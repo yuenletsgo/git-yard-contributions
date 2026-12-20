@@ -67,6 +67,8 @@ export const SIZES = [
 
 const defaultShow = PARTS.filter((p) => p[2]).map((p) => p[0]);
 
+export const LOOOP_HEIGHTS = [216, 245, 303, 332, 448];
+
 export function parseOptions(params) {
   const period = params.get("period") ?? "";
   const options = {
@@ -196,6 +198,7 @@ export function renderCard(data, options, error) {
 ${colors(options)}
 .card, .card * { box-sizing: border-box; margin: 0; }
 .card {
+  display: flex; flex-direction: column; justify-content: space-between;
   --size: ${options.text}px; 
   color-scheme: ${options.theme === "auto" ? "light dark" : options.theme}; container-type: inline-size; width: 100%; padding: 16px;
   border: 1px solid var(--line); border-radius: ${options.card}px; color: var(--text);
@@ -250,6 +253,6 @@ ${[1, 2, 3, 4].map((l) => `.card i[data-l="${l}"] { background: var(--l${l}); }`
 export function renderPage(data, options, error) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(error ?? `${data.name || data.user}'s contributions`)}</title>
-<style>body { margin: 0; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }</style></head>
+<style>body { margin: 0; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; } .card { min-height: 100vh; }</style></head>
 <body><div class="card">${renderCard(data, options, error)}</div><script type="module" src="/embed.js"></script></body></html>`;
 }

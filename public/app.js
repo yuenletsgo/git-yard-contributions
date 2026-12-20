@@ -1,4 +1,4 @@
-import { FONTS, ICON, MODERN, PARTS, SIZES, oklch, parseOptions, parseTarget, renderCard, toLch, toQuery } from "./card.js";
+import { FONTS, ICON, LOOOP_HEIGHTS, MODERN, PARTS, SIZES, oklch, parseOptions, parseTarget, renderCard, toLch, toQuery } from "./card.js";
 
 const $ = (id) => document.getElementById(id);
 const form = $("settings");
@@ -85,7 +85,10 @@ function draw() {
 function writeCode() {
   if (!data) return;
   $("preview").style.maxWidth = frame ? "none" : "";
-  const height = Math.ceil(card.getBoundingClientRect().height);
+  card.style.minHeight = "";
+  const fits = Math.ceil(card.getBoundingClientRect().height);
+  const height = frame === "448" ? (LOOOP_HEIGHTS.find((h) => h >= fits) ?? fits) : fits;
+  card.style.minHeight = `${height}px`;
   $("preview").style.maxWidth = "";
   $("code").textContent = `<iframe src="${cardUrl().replace(/&/g, "&amp;")}" title="${data.user}'s contributions" width="${frame || "100%"}" height="${height}" style="border:0;max-width:100%;color-scheme:light" loading="lazy"></iframe>`;
 }
