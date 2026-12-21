@@ -12,14 +12,14 @@ export function cardSvg(data, options) {
   const font = FONTS.find((f) => f[0] === options.font)[2].replace(/"/g, "'");
   const [W, pad] = [600, 40];
   const parts = [`<rect width="${W}" height="${W}" fill="${ink.bg}"/>`];
-  parts.push(ICON[data.source].replace(/<svg /, `<svg x="${W - pad - 36}" y="${pad}" width="36" height="36" color="${ink.muted}" `));
+  parts.push(ICON[data.source].replace(/<svg /, `<svg x="${W - 52 - 48}" y="52" width="48" height="48" color="${ink.muted}" `));
 
   const name = data.name || data.user;
   const lines = [
     show.has("name") && `<text font-size="${Math.min(32, Math.round(560 / name.length))}" font-weight="650" fill="${ink.text}" letter-spacing="-0.6">${esc(name)}</text>`,
     show.has("handle") && `<text font-size="22" fill="${ink.muted}">@${esc(data.user)}</text>`,
   ].filter(Boolean);
-  const ys = lines.length === 2 ? [74, 108] : [88];
+  const ys = lines.length === 2 ? [96, 132] : [110];
   lines.forEach((t, i) => parts.push(t.replace("<text ", `<text x="${W / 2}" y="${ys[i]}" text-anchor="middle" `)));
 
   const days = daysIn(data.days, options.period);
@@ -29,7 +29,7 @@ export function cardSvg(data, options) {
     const weeks = 11;
     const recent = days.slice(-((weeks - 1) * 7 + row(days.at(-1).date) + 1));
     const pitch = (W - pad * 2) / weeks, cell = pitch * 0.8, round = cell * (options.radius / 10);
-    const top = lines.length ? 140 : pad;
+    const top = lines.length ? 160 : pad;
     const y0 = top + (W - pad - top - (7 * pitch - (pitch - cell))) / 2;
     const x0 = pad + (pitch - cell) / 2;
     recent.forEach((d, i) => parts.push(`<rect x="${(x0 + Math.floor(i / 7) * pitch).toFixed(1)}" y="${(y0 + (i % 7) * pitch).toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" rx="${round.toFixed(1)}" fill="${level[d.level]}"/>`));
