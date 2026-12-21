@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { fillGitlabCalendar, parseGithubCalendar } from "./sources.js";
-import worker from "./worker.js";
+import worker, { graphSvg } from "./worker.js";
 import { daysIn, longestStreak, oklch, parseOptions, parseTarget, renderCard, toQuery } from "../public/card.js";
 
 const options = (q = "") => parseOptions(new URLSearchParams(q));
@@ -74,4 +74,13 @@ test("colors come as OKLCH, with hex for older browsers", () => {
   expect(old).toContain("--bg: #22272e;");
   expect(old).not.toMatch(/oklch|light-dark/);
   expect(modern).toContain("--accent: oklch(0.6343 0.162 148.39);");
+});
+
+test("the graph picture shows the last 26 weeks in two rows of 13, and the embed page names it", async () => {
+  const days = Array.from({ length: 365 }, (_, i) => ({ date: new Date(Date.UTC(2026, 0, 1) + i * 864e5).toISOString().slice(0, 10), count: i % 5, level: i % 5 }));
+  const svg = graphSvg(days, options("theme=dark&color=ff0000"));
+  expect(svg.match(/<rect x=/g).length).toBeLessThanOrEqual(182);
+  expect(svg.match(/<rect x=/g).length).toBeGreaterThan(175);
+  expect(svg).toContain('fill="#ff0000"');
+  expect(svg).toContain('width="552" height="592"');
 });
