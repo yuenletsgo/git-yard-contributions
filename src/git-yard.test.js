@@ -76,15 +76,15 @@ test("colors come as OKLCH, with hex for older browsers", () => {
   expect(modern).toContain("--accent: oklch(0.6343 0.162 148.39);");
 });
 
-test("the card picture is a square mini card in the card's own colour and theme", () => {
+test("the card picture is a square: name and handle centred, the last 11 weeks, the card's own colour and theme", () => {
   const days = Array.from({ length: 365 }, (_, i) => ({ date: new Date(Date.UTC(2026, 0, 1) + i * 864e5).toISOString().slice(0, 10), count: i % 5, level: i % 5 }));
-  const data = { user: "octo-cat", name: "Octo <Cat>", source: "github", followers: 1200, stars: 3, repos: 1, days };
-  const svg = cardSvg(data, options("theme=dark&color=ff0000"), null);
+  const data = { user: "octo-cat", name: "Octo <Cat>", source: "github", days };
+  const svg = cardSvg(data, options("theme=dark&color=ff0000"));
   expect(svg).toContain('width="600" height="600"');
   expect(svg).toContain("Octo &lt;Cat&gt;");
-  expect(svg).toContain("@octo-cat");
+  expect(svg).toContain('text-anchor="middle"');
   expect(svg).toContain('fill="#ff0000"');
   expect(svg).toContain('fill="#22272e"');
-  expect(svg).toContain("1.2K</tspan> followers");
-  expect(svg.match(/<rect x=/g).length).toBeLessThanOrEqual(119);
+  expect(svg.match(/<rect x=/g).length).toBeLessThanOrEqual(77);
+  expect(cardSvg(data, options("show=calendar"))).not.toContain("<text");
 });
