@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { fillGitlabCalendar, parseGithubCalendar } from "./sources.js";
-import worker, { graphSvg } from "./worker.js";
+import worker, { cardSvg } from "./worker.js";
 import { daysIn, longestStreak, oklch, parseOptions, parseTarget, renderCard, toQuery } from "../public/card.js";
 
 const options = (q = "") => parseOptions(new URLSearchParams(q));
@@ -76,11 +76,15 @@ test("colors come as OKLCH, with hex for older browsers", () => {
   expect(modern).toContain("--accent: oklch(0.6343 0.162 148.39);");
 });
 
-test("the graph picture shows the last 26 weeks in two rows of 13, and the embed page names it", async () => {
+test("the card picture is a square mini card in the card's own colour and theme", () => {
   const days = Array.from({ length: 365 }, (_, i) => ({ date: new Date(Date.UTC(2026, 0, 1) + i * 864e5).toISOString().slice(0, 10), count: i % 5, level: i % 5 }));
-  const svg = graphSvg(days, options("theme=dark&color=ff0000"));
-  expect(svg.match(/<rect x=/g).length).toBeLessThanOrEqual(182);
-  expect(svg.match(/<rect x=/g).length).toBeGreaterThan(175);
+  const data = { user: "octo-cat", name: "Octo <Cat>", source: "github", followers: 1200, stars: 3, repos: 1, days };
+  const svg = cardSvg(data, options("theme=dark&color=ff0000"), null);
+  expect(svg).toContain('width="600" height="600"');
+  expect(svg).toContain("Octo &lt;Cat&gt;");
+  expect(svg).toContain("@octo-cat");
   expect(svg).toContain('fill="#ff0000"');
-  expect(svg).toContain('width="552" height="592"');
+  expect(svg).toContain('fill="#22272e"');
+  expect(svg).toContain("1.2K</tspan> followers");
+  expect(svg.match(/<rect x=/g).length).toBeLessThanOrEqual(119);
 });
