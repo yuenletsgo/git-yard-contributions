@@ -273,7 +273,7 @@ for (const button of COPIES) {
 let seen;
 try { seen = localStorage.cookies; } catch {}
 const today = new Date();
-$("cat").classList.toggle("xmas", today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() === 1));
+$("cat").classList.toggle("xmas", today.getMonth() === 11 && today.getDate() < 26);
 $("cookies").hidden = !!seen;
 $("cookiesOk").addEventListener("click", () => {
   $("cookies").hidden = true;
